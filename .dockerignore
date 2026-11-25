@@ -3,6 +3,7 @@
 !package.json
 !bun.lock
 !bunfig.toml
+!mise.toml
 !astro.config.ts
 !tsconfig.json
 !public/
