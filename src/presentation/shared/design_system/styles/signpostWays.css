@@ -1,0 +1,33 @@
+/*
+ * The signpost's boards as links (the 404 page, not found handoff): under
+ * the pointer and with keyboard focus a board slides 6px the way it points,
+ * 450ms; focus also draws its outline in the accent, 2.4px. Reduced motion:
+ * no slide. The gentleman and the rest do not move.
+ */
+a.way {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+a.way:focus-visible {
+    outline: none;
+}
+
+a.way:focus-visible .bd > path:first-child {
+    stroke: var(--color-accent);
+    stroke-width: 2.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a.way .bd {
+        transition: translate 450ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    a.way.is-left:is(:hover, :focus-visible) .bd {
+        translate: -6px 0;
+    }
+
+    a.way.is-right:is(:hover, :focus-visible) .bd {
+        translate: 6px 0;
+    }
+}

@@ -1,0 +1,20 @@
+/*
+ * The page shown when an address does not exist (not found handoff): the
+ * topic page's column, title and intro, the signpost 44px under the intro
+ * (30px on a phone).
+ */
+.not-found-way {
+    margin-top: 44px;
+}
+
+@media (max-width: 47.99rem) {
+    .not-found-way {
+        margin-top: 30px;
+    }
+}
+
+.not-found-way svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}

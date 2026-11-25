@@ -1,0 +1,27 @@
+---
+import Signpost from "#/presentation/visitor/shared/signpost/ui/Signpost.astro";
+import SignpostPhone from "#/presentation/visitor/shared/signpost/ui/SignpostPhone.astro";
+import type { NotFoundPageViewModel } from "#/presentation/visitor/not_found/viewmodels/NotFoundPageViewModel.ts";
+
+/**
+ * The page shown when an address does not exist (not found handoff): the
+ * title, the intro, and the flicker page's signpost, its two boards the two
+ * ways back. Nothing else: no ask, no hint. One column, as the topic pages.
+ */
+type Props = NotFoundPageViewModel;
+
+const { title, intro, signpost } = Astro.props;
+---
+
+<div class="topic-page not-found">
+    <h1 class="topic-title">
+        {title[0]} <em>{title[1]}</em>
+    </h1>
+    <p class="topic-intro">{intro}</p>
+    <div class="not-found-way is-wide">
+        <Signpost {...signpost} />
+    </div>
+    <div class="not-found-way is-narrow">
+        <SignpostPhone {...signpost} />
+    </div>
+</div>

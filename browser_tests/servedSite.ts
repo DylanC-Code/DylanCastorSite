@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+
 import {
     type Browser,
     type BrowserContextOptions,
@@ -44,8 +46,8 @@ interface SiteOptions extends BrowserContextOptions {
 
 /**
  * Opens the built site (dist/) in Chromium, served as production serves it:
- * `/cro` answers `cro.html`, and `/api/message` stands for the form Worker.
- * Nothing else is reachable.
+ * `/cro` answers `cro.html`, an unknown page `404.html` with a 404, and
+ * `/api/message` stands for the form Worker. Nothing else is reachable.
  */
 export async function openSite(options: SiteOptions): Promise<OpenedSite> {
     const { switcher = "card", mail = "refused", ...context } = options;
@@ -86,9 +88,11 @@ async function serve(
         await route.fulfill({ path });
         return;
     }
-    const file = await fetch(new URL(`../${path}`, import.meta.url));
+    const page = existsSync(path) ? path : "dist/404.html";
+    const file = await fetch(new URL(`../${page}`, import.meta.url));
     const html = await file.text();
     await route.fulfill({
+        status: page === path ? 200 : 404,
         contentType: "text/html; charset=utf-8",
         body: withSwitcher(html, switcher),
     });

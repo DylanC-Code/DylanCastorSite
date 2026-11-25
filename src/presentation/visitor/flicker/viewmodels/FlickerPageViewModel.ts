@@ -1,4 +1,5 @@
 import type { LanternPlateViewModel } from "#/presentation/visitor/flicker/viewmodels/LanternPlateViewModel.ts";
+import type { SignpostViewModel } from "#/presentation/visitor/shared/signpost/viewmodels/SignpostViewModel.ts";
 import type { DetailsCabinetViewModel } from "#/presentation/visitor/shared/topic/viewmodels/DetailsCabinetViewModel.ts";
 import type { StreetTextViewModel } from "#/presentation/visitor/shared/topic/viewmodels/StreetStopViewModel.ts";
 import type { TopicAskViewModel } from "#/presentation/visitor/shared/topic/viewmodels/TopicAskViewModel.ts";
@@ -12,12 +13,7 @@ export interface FlickerPageViewModel {
     readonly head: TopicHeadViewModel;
     readonly plate: LanternPlateViewModel;
     readonly cue: string;
-    readonly signpost: {
-        readonly title: TopicTitle;
-        readonly boards: TopicTitle;
-        readonly captions: TopicTitle;
-        readonly label: string;
-    };
+    readonly signpost: SignpostViewModel & { readonly title: TopicTitle };
     readonly shop: StreetTextViewModel & {
         readonly sign: string;
         readonly label: string;

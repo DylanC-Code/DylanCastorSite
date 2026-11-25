@@ -1,0 +1,24 @@
+---
+import { switcherFor } from "#/content/floors.ts";
+import { home } from "#/content/home.ts";
+import { notFoundMeta, notFoundPage } from "#/content/notFound.ts";
+import HtmlDocument from "#/presentation/shared/document/ui/HtmlDocument.astro";
+import NotFoundPage from "#/presentation/visitor/not_found/ui/NotFoundPage.astro";
+import SiteFrame from "#/presentation/visitor/shared/site_frame/ui/SiteFrame.astro";
+
+/**
+ * The page shown when an address does not exist, built as 404.html, which
+ * the image's server answers with a real 404 (sws.toml). Hidden from search
+ * and from the sitemap: it is not in searchListing.json.
+ */
+---
+
+<HtmlDocument title={notFoundMeta.title} description={notFoundMeta.description}>
+    <SiteFrame
+        header={home.header}
+        footer={home.footer}
+        switcher={switcherFor(null)}
+    >
+        <NotFoundPage {...notFoundPage} />
+    </SiteFrame>
+</HtmlDocument>

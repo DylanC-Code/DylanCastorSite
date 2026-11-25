@@ -50,6 +50,7 @@ jobs:
                       expect "$page" "$(status "$page")" 200
                   done
                   expect /nope "$(status /nope)" 404
+                  expect "/nope page" "$(curl --silent http://localhost:8080/nope | grep -o "<title>[^<]*</title>")" "<title>Page not found · Dylan Castor</title>"
                   expect "/cro location" "$(header /cro location)" ""
                   expect "/cro cache" "$(header /cro cache-control)" "no-cache"
                   css=$(curl --silent http://localhost:8080/cro | grep -o '/_astro/[^"]*\.css' | head -n 1)

@@ -13,7 +13,7 @@ root = "/home/sws/public"
 redirect-trailing-slash = false
 directory-listing = false
 
-# No 404 page yet (asked of the design agent): the server's own until then.
+# An unknown address answers the site's own page (src/pages/404.astro), with a 404.
 page404 = "./404.html"
 
 # Text compressed on the fly (gzip, brotli, zstd); nothing precompressed.

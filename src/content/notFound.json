@@ -1,0 +1,24 @@
+{
+    "meta": {
+        "title": "Page not found · Dylan Castor",
+        "description": "This page does not exist."
+    },
+    "title": ["This page", "does not exist."],
+    "titleNote": "The second part is set in italic.",
+    "intro": "The address may be wrong, or the page may have moved. Two ways back.",
+    "boards": [
+        {
+            "side": "left",
+            "name": "The main home",
+            "caption": "where the site starts",
+            "goesTo": "The main home."
+        },
+        {
+            "side": "right",
+            "name": "The storefront",
+            "caption": "floor I · tests and theme",
+            "goesTo": "The floor I page."
+        }
+    ],
+    "label": "A signpost with two boards: the main home, and floor I"
+}
