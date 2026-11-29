@@ -30,7 +30,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0 4px;
-    color: rgb(27 26 24 / 0.62);
+    color: rgb(27 26 24 / 0.66);
     font: 400 13px / 1.5 var(--font-sans);
 }
 

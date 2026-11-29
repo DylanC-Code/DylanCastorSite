@@ -18,10 +18,7 @@ interface Props {
 const { crossing, index, open, later } = Astro.props;
 const isOpen = crossing.state === "open";
 const Card = isOpen ? "a" : "div";
-const link =
-    crossing.state === "open"
-        ? { href: crossing.href, "aria-label": crossing.name }
-        : {};
+const link = crossing.state === "open" ? { href: crossing.href } : {};
 ---
 
 <Card

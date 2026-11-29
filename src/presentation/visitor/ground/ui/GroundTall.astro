@@ -31,35 +31,37 @@ const figure = { width: 26.4, height: 49.3 };
 <svg
     class="ground-art ground-tall"
     viewBox={`0 0 ${cut.width} ${cut.height}`}
-    role="img"
+    role="group"
     aria-label={label}
     data-ground-tall
 >
-    <Shapes shapes={phoneSky()} />
-    <Shapes shapes={groundBeds(cut)} />
-    {layers.map((layer, index) => (
-        <GroundLayer
-            cut={cut}
-            layer={layer}
-            index={index}
-            open={openArrow}
-            later={later}
-            tall
-        />
-    ))}
-    {crossings.map((crossing, index) => (
-        <GroundShaft
-            cut={cut}
-            crossing={crossing}
-            index={index}
-            open={open}
-            later={later}
-            tall
-            picture="ground-tall"
-        />
-    ))}
-    <Shapes shapes={phoneHouse(street)} />
-    <VisitorFigure x={46} y={street - figure.height} {...figure} />
-    <path class="l" d={`M0 ${street}H${cut.width}`}></path>
-    <Shapes shapes={bedrock(cut)} />
+    <g aria-hidden="true">
+        <Shapes shapes={phoneSky()} />
+        <Shapes shapes={groundBeds(cut)} />
+        {layers.map((layer, index) => (
+            <GroundLayer
+                cut={cut}
+                layer={layer}
+                index={index}
+                open={openArrow}
+                later={later}
+                tall
+            />
+        ))}
+        {crossings.map((crossing, index) => (
+            <GroundShaft
+                cut={cut}
+                crossing={crossing}
+                index={index}
+                open={open}
+                later={later}
+                tall
+                picture="ground-tall"
+            />
+        ))}
+        <Shapes shapes={phoneHouse(street)} />
+        <VisitorFigure x={46} y={street - figure.height} {...figure} />
+        <path class="l" d={`M0 ${street}H${cut.width}`}></path>
+        <Shapes shapes={bedrock(cut)} />
+    </g>
 </svg>

@@ -18,10 +18,7 @@ interface Props {
 const { layer, index, open, later } = Astro.props;
 const isOpen = layer.state === "open";
 const Card = isOpen ? "a" : "div";
-const link =
-    layer.state === "open"
-        ? { href: layer.href, "aria-label": layer.name }
-        : {};
+const link = layer.state === "open" ? { href: layer.href } : {};
 ---
 
 <Card

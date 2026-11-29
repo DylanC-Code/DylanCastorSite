@@ -19,7 +19,9 @@ import type { GroundPictureViewModel } from "#/presentation/visitor/ground/viewm
  * Painted in the handoff's order: beds, sky, lift shaft, the five layers,
  * the four shafts with their heads, the building and its sign (the site's
  * cipher), the street lamps, the street, the passer-by, the lift cage and
- * the visitor, the bedrock.
+ * the visitor, the bedrock. One label for the whole: the sections say the
+ * same and are the page's nav, so the drawing is hidden from assistive tech
+ * and its links are out of the tab order.
  */
 type Props = GroundPictureViewModel;
 
@@ -31,54 +33,56 @@ const figure = { width: 33.6, height: 62.7 };
 <svg
     class="ground-art ground-cut"
     viewBox={`0 0 ${cut.width} ${cut.height}`}
-    role="img"
+    role="group"
     aria-label={label}
     data-ground-cut
 >
-    <Shapes shapes={behindRooms(cut)} />
-    {layers.map((layer, index) => (
-        <GroundLayer
-            cut={cut}
-            layer={layer}
-            index={index}
-            open={open}
-            later={later}
-            tall={false}
-        />
-    ))}
-    {crossings.map((crossing, index) => (
-        <GroundShaft
-            cut={cut}
-            crossing={crossing}
-            index={index}
-            open={open}
-            later={later}
-            tall={false}
-            picture="ground-cut"
-        />
-    ))}
-    <Shapes shapes={overRooms(cut)} />
-    <g class="cipher" transform={`translate(339 ${street - 119})`}>
-        <Cipher size={18} id="ground-cut" />
-    </g>
-    <Shapes shapes={onTheStreet(cut)} />
-    <clipPath id="ground-cut-lift">
-        <rect
-            x="56"
-            y={street - 74}
-            width="60"
-            height={bottom - street + 74}
-        ></rect>
-    </clipPath>
-    <g clip-path="url(#ground-cut-lift)">
-        <g class="cage" data-cage>
-            <Shapes shapes={cage(street)} />
+    <g aria-hidden="true">
+        <Shapes shapes={behindRooms(cut)} />
+        {layers.map((layer, index) => (
+            <GroundLayer
+                cut={cut}
+                layer={layer}
+                index={index}
+                open={open}
+                later={later}
+                tall={false}
+            />
+        ))}
+        {crossings.map((crossing, index) => (
+            <GroundShaft
+                cut={cut}
+                crossing={crossing}
+                index={index}
+                open={open}
+                later={later}
+                tall={false}
+                picture="ground-cut"
+            />
+        ))}
+        <Shapes shapes={overRooms(cut)} />
+        <g class="cipher" transform={`translate(339 ${street - 119})`}>
+            <Cipher size={18} id="ground-cut" />
         </g>
-    </g>
-    <g class="visitor-trip" data-visitor>
-        <g class="visitor-turn" data-turn>
-            <VisitorFigure x={69} y={street - figure.height} {...figure} />
+        <Shapes shapes={onTheStreet(cut)} />
+        <clipPath id="ground-cut-lift">
+            <rect
+                x="56"
+                y={street - 74}
+                width="60"
+                height={bottom - street + 74}
+            ></rect>
+        </clipPath>
+        <g clip-path="url(#ground-cut-lift)">
+            <g class="cage" data-cage>
+                <Shapes shapes={cage(street)} />
+            </g>
         </g>
+        <g class="visitor-trip" data-visitor>
+            <g class="visitor-turn" data-turn>
+                <VisitorFigure x={69} y={street - figure.height} {...figure} />
+            </g>
+        </g>
+        <Shapes shapes={bedrock(cut)} />
     </g>
-    <Shapes shapes={bedrock(cut)} />
 </svg>

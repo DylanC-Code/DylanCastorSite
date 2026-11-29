@@ -34,7 +34,9 @@ const inside = shaftInside(index, cut, { x, clip });
 const isOpen = crossing.state === "open";
 const Room = isOpen ? "a" : "g";
 const link =
-    crossing.state === "open" ? { href: crossing.href, tabindex: -1 } : {};
+    crossing.state === "open"
+        ? { href: crossing.href, tabindex: -1, "aria-hidden": true }
+        : {};
 // On desktop: where the visitor walks to on the street.
 const trip = tall ? {} : { "data-stop-x": shaftStop(index).x };
 const [headHalf, headHeight] = sizes.hitHead;

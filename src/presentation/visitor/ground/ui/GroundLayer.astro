@@ -46,7 +46,10 @@ const scene = [
 ];
 const isOpen = layer.state === "open";
 const Room = isOpen ? "a" : "g";
-const link = layer.state === "open" ? { href: layer.href, tabindex: -1 } : {};
+const link =
+    layer.state === "open"
+        ? { href: layer.href, tabindex: -1, "aria-hidden": true }
+        : {};
 // On desktop: where the visitor rides to, and where the dial's needle turns.
 const trip = tall
     ? {}
