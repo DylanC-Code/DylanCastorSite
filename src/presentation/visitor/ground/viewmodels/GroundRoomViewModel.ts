@@ -3,7 +3,7 @@
  * shaft through every layer). An open room links to its page; a room coming
  * later is not a link. Its drawing is fixed by its id.
  */
-export type GroundRoomState =
+type GroundRoomState =
     | { readonly state: "open"; readonly href: string }
     | { readonly state: "later" };
 

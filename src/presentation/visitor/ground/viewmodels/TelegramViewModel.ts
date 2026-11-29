@@ -3,7 +3,7 @@ import type { FormErrorsViewModel } from "#/presentation/visitor/shared/message/
 import type { NoScriptEmailViewModel } from "#/presentation/visitor/shared/message/viewmodels/NoScriptEmailViewModel.ts";
 
 /** The blank's three fields: labels and examples. */
-export interface TelegramFieldsViewModel {
+interface TelegramFieldsViewModel {
     readonly messageLabel: string;
     readonly messagePlaceholder: string;
     readonly replyLabel: string;

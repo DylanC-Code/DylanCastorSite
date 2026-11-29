@@ -11,7 +11,7 @@ import type { Spot } from "#/presentation/visitor/ground/state/visitorTrip.ts";
  * the lift to a layer's floor; along the street until his left edge is 81 left
  * of a shaft's centre (x 339, 515, 691, 867).
  */
-export const visitorStand = { x: 69, scale: 0.56 } as const;
+const visitorStand = { x: 69, scale: 0.56 } as const;
 
 /** His left edge: the hem of his coat, 18 into his 60-wide drawing. */
 const leftEdge = visitorStand.x + 18 * visitorStand.scale;

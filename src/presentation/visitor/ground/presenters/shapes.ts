@@ -58,7 +58,7 @@ export function glow(round3: Round, cls = "", delay = 0): Shape {
 }
 
 /** An animation started `seconds` ago (a negative delay), or none. */
-export function delayed(seconds: number): Attributes {
+function delayed(seconds: number): Attributes {
     return seconds === 0 ? {} : { style: `animation-delay:${seconds}s` };
 }
 

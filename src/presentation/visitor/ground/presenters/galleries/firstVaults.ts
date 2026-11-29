@@ -53,7 +53,7 @@ const oiler = [
     path("M347 -22h7l5 -4"),
 ];
 
-export function shield(y: number): Shape {
+function shield(y: number): Shape {
     return at(0, y, [
         solid("M-14 0h28v14q0 14 -14 21q-14 -7 -14 -21z"),
         faint("M-10 4h20v10q0 10 -10 16q-10 -6 -10 -16z"),

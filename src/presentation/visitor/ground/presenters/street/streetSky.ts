@@ -29,7 +29,7 @@ function drawsFrom(seed: number): () => number {
     };
 }
 
-export function stars({ seed, count, x, y, sizes }: Stars): readonly Shape[] {
+function stars({ seed, count, x, y, sizes }: Stars): readonly Shape[] {
     const draw = drawsFrom(seed);
     return Array.from({ length: count }, () => {
         const cx = round(x[0] + draw() * x[1]);
@@ -41,7 +41,7 @@ export function stars({ seed, count, x, y, sizes }: Stars): readonly Shape[] {
     });
 }
 
-export const moon: readonly Shape[] = [
+const moon: readonly Shape[] = [
     halo([862, 34, 40]),
     solid("M866 20a14.5 14.5 0 1 0 8 26a12 12 0 0 1 -8 -26z"),
 ];

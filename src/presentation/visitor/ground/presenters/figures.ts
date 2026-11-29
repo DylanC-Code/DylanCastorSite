@@ -65,7 +65,7 @@ export function figure(hat: Hat, cane = false): readonly Shape[] {
 }
 
 /** Where someone stands: feet at (x, y), at k of the size, maybe turned. */
-export interface Stance {
+interface Stance {
     readonly x: number;
     readonly y: number;
     readonly k: number;
@@ -77,7 +77,7 @@ export function worker(x: number, turned = false): Shape {
     return standing({ x, y: 0, k: 0.4, turned }, "cap");
 }
 
-export function standing({ x, y, k, turned }: Stance, hat: Hat): Shape {
+function standing({ x, y, k, turned }: Stance, hat: Hat): Shape {
     const left = round(x + (turned ? 31 : -31) * k);
     const scale = turned ? `${-k} ${k}` : `${k}`;
     return group(

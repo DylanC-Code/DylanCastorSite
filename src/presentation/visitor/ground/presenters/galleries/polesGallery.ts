@@ -34,7 +34,7 @@ export function pole(): readonly Shape[] {
 }
 
 /** A wire and its travelling point; `back` runs the point the other way. */
-export function wire(d: string, back: boolean): readonly Shape[] {
+function wire(d: string, back: boolean): readonly Shape[] {
     const style = back
         ? "animation-direction:reverse;animation-duration:3.1s"
         : "";

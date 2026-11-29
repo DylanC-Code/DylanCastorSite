@@ -30,7 +30,7 @@ export function clerk(): readonly Shape[] {
 }
 
 /** A customer in a beanie from x, served at `at`, gone at `on`. */
-export function customer(
+function customer(
     { from: x, at: served, on: gone }: GalleryGeometry["customer"],
     delay: number,
 ): Shape {
