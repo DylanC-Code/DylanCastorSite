@@ -1,0 +1,46 @@
+---
+import { layerDrawing } from "#/presentation/visitor/ground/presenters/sectionDrawings.ts";
+import Shapes from "#/presentation/visitor/ground/ui/Shapes.astro";
+import type { GroundLayerViewModel } from "#/presentation/visitor/ground/viewmodels/GroundRoomViewModel.ts";
+
+/**
+ * A layer's strip under the picture: its small drawing, "Layer 5", its name,
+ * its few words, its state. Open, it is a link named after its room, and
+ * does what a click on its room does; closed, it is not a link.
+ */
+interface Props {
+    layer: GroundLayerViewModel;
+    index: number;
+    open: string;
+    later: string;
+}
+
+const { layer, index, open, later } = Astro.props;
+const isOpen = layer.state === "open";
+const Card = isOpen ? "a" : "div";
+const link =
+    layer.state === "open"
+        ? { href: layer.href, "aria-label": layer.name }
+        : {};
+---
+
+<Card
+    class:list={["ground-card", "is-strip", !isOpen && "is-later"]}
+    data-card={layer.id}
+    {...link}
+>
+    <svg
+        class="ground-art card-drawing"
+        viewBox="-56 -58 112 60"
+        aria-hidden="true"
+        focusable="false"
+    >
+        <Shapes shapes={layerDrawing(index)} />
+    </svg>
+    <span class="card-text">
+        <span class="card-small">{layer.label}</span>
+        <span class="card-name">{layer.name}</span>
+        <span class="card-line">{layer.line}</span>
+    </span>
+    <span class="card-state">{isOpen ? open : later}</span>
+</Card>

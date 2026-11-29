@@ -1,0 +1,41 @@
+/*
+ * The words of floor IV's sections: "Layer 5" and the state in small caps,
+ * the name in Caslon italic, the few words in Hanken. A closed room's name is
+ * muted and its small caps faint; an open one's name turns copper under the
+ * mouse.
+ */
+.card-text {
+    display: grid;
+    gap: 3px;
+}
+
+.card-small,
+.card-state {
+    color: var(--color-accent);
+    font: 600 9.5px / 1 var(--font-sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.card-name {
+    color: var(--color-ink);
+    font: italic 400 20px / 1.15 var(--font-display);
+}
+
+a.ground-card:hover .card-name {
+    color: var(--color-accent);
+}
+
+.card-line {
+    color: var(--color-ink-muted);
+    font: 400 13.5px / 1.45 var(--font-sans);
+}
+
+.ground-card.is-later .card-name {
+    color: var(--color-ink-muted);
+}
+
+.ground-card.is-later :is(.card-small, .card-state) {
+    color: var(--color-ink-faint);
+}

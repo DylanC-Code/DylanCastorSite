@@ -3,6 +3,7 @@ import FloorHead from "#/presentation/visitor/floor/ui/FloorHead.astro";
 import FloorSign from "#/presentation/visitor/floor/ui/FloorSign.astro";
 import GroundCut from "#/presentation/visitor/ground/ui/GroundCut.astro";
 import GroundDefs from "#/presentation/visitor/ground/ui/GroundDefs.astro";
+import GroundSections from "#/presentation/visitor/ground/ui/GroundSections.astro";
 import GroundTall from "#/presentation/visitor/ground/ui/GroundTall.astro";
 import type { GroundHallViewModel } from "#/presentation/visitor/ground/viewmodels/GroundHallViewModel.ts";
 
@@ -26,6 +27,7 @@ const { head, sign, hint, hintShort, picture, sections } = Astro.props;
         <GroundTall {...picture} openArrow={sections.open} />
         <p class="ground-hint">{hint}</p>
     </div>
+    <GroundSections {...sections} />
 </div>
 
 <script>

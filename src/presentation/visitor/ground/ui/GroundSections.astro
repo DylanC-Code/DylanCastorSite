@@ -1,0 +1,59 @@
+---
+import CrossingCard from "#/presentation/visitor/ground/ui/CrossingCard.astro";
+import LayerStrip from "#/presentation/visitor/ground/ui/LayerStrip.astro";
+import type { GroundSectionsViewModel } from "#/presentation/visitor/ground/viewmodels/GroundHallViewModel.ts";
+
+/**
+ * The sections under the picture, the page's nav of its nine rooms: the
+ * five layers from the street down, as strips; the four crossings, as tall
+ * cards as high as the strips. A section and its room light together.
+ */
+type Props = GroundSectionsViewModel;
+
+const {
+    navLabel,
+    layersTitle,
+    crossingsTitle,
+    open,
+    later,
+    layers,
+    crossings,
+} = Astro.props;
+---
+
+<nav class="ground-sections" aria-label={navLabel}>
+    <section class="sections-group" aria-labelledby="ground-layers">
+        <h2 class="sections-title" id="ground-layers">
+            {layersTitle}
+        </h2>
+        <ul class="sections-strips">
+            {layers.map((layer, index) => (
+                <li>
+                    <LayerStrip
+                        layer={layer}
+                        index={index}
+                        open={open}
+                        later={later}
+                    />
+                </li>
+            ))}
+        </ul>
+    </section>
+    <section class="sections-group" aria-labelledby="ground-crossings">
+        <h2 class="sections-title" id="ground-crossings">
+            {crossingsTitle}
+        </h2>
+        <ul class="sections-cards">
+            {crossings.map((crossing, index) => (
+                <li>
+                    <CrossingCard
+                        crossing={crossing}
+                        index={index}
+                        open={open}
+                        later={later}
+                    />
+                </li>
+            ))}
+        </ul>
+    </section>
+</nav>

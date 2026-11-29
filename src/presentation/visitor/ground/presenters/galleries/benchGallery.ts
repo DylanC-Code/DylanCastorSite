@@ -17,6 +17,18 @@ import {
  * 6s, 2s apart, each basket takes one thing up through the vault and is gone: a
  * sealed paper, a key, a ledger.
  */
+/** A basket at dx carrying the sign of vault `index`. */
+export function basket(dx: number, index: number): readonly Shape[] {
+    return [
+        path(`M${dx - 10} -24q10 -13 20 0`),
+        solid(`M${dx - 11} -24h22l-2.5 9h-17z`),
+        group(
+            { transform: `translate(${dx} -31) scale(.8)` },
+            basketSigns[index % basketSigns.length] ?? [],
+        ),
+    ];
+}
+
 /** One vault: the rope from the ceiling, and the basket rising with its sign. */
 function basketVault(cut: CutGeometry, index: number): readonly Shape[] {
     const { dx, rise } = cut.gallery.basket;
@@ -25,14 +37,7 @@ function basketVault(cut: CutGeometry, index: number): readonly Shape[] {
     return [
         faint(`M${dx} -15V${ceiling}`),
         path(`M${dx - 6} ${ceiling + 0.5}h12`),
-        group({ class: "rise", style }, [
-            path(`M${dx - 10} -24q10 -13 20 0`),
-            solid(`M${dx - 11} -24h22l-2.5 9h-17z`),
-            group(
-                { transform: `translate(${dx} -31) scale(.8)` },
-                basketSigns[index % basketSigns.length] ?? [],
-            ),
-        ]),
+        group({ class: "rise", style }, basket(dx, index)),
     ];
 }
 

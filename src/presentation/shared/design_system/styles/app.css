@@ -72,6 +72,8 @@
 @import "./groundShafts.css";
 @import "./groundRooms.css";
 @import "./groundPage.css";
+@import "./groundSections.css";
+@import "./groundCards.css";
 @import "./lanternPlate.css";
 @import "./plateTabs.css";
 @import "./detailsCabinet.css";
