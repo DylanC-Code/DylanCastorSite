@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { onContents } from "./pageChecks.ts";
+import { onContents, sideOverflow } from "./pageChecks.ts";
 import {
     desktop,
     type OpenedSite,
@@ -63,6 +63,7 @@ describe("the books on a phone", () => {
     it("opens the book tapped on its contents", async () => {
         await site.page.tap(cover("agencies"));
         expect(await onContents(site.page)).toBe(true);
+        expect(await sideOverflow(site.page)).toBe(0);
         await site.page.locator("section:has(#paths)").screenshot({
             path: "browser_tests/screenshots/books_contents_phone.png",
         });
