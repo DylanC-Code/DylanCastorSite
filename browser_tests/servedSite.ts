@@ -42,15 +42,31 @@ interface SiteOptions extends BrowserContextOptions {
     switcher?: "card" | "shelf";
     /** How the form Worker answers: sent (204) or refused (400, the default). */
     mail?: "sent" | "refused";
+    /**
+     * Which build: the site's own (dist/, the default) or the fixture build
+     * (dist_fixture/, `bun run build:fixture`), where floor IV is in sight.
+     */
+    build?: "site" | "fixture";
+}
+
+/** How a page is served: its switcher design, and from which build. */
+interface Served {
+    readonly switcher: string;
+    readonly root: string;
 }
 
 /**
- * Opens the built site (dist/) in Chromium, served as production serves it:
- * `/cro` answers `cro.html`, an unknown page `404.html` with a 404, and
- * `/api/message` stands for the form Worker. Nothing else is reachable.
+ * Opens the built site (dist/, or the fixture build) in Chromium, served as
+ * production serves it: `/cro` answers `cro.html`, an unknown page `404.html`
+ * with a 404, and `/api/message` stands for the form Worker. Nothing else is
+ * reachable.
  */
 export async function openSite(options: SiteOptions): Promise<OpenedSite> {
-    const { switcher = "card", mail = "refused", ...context } = options;
+    const { switcher = "card", mail = "refused", build, ...context } = options;
+    const served = {
+        switcher,
+        root: build === "fixture" ? "dist_fixture" : "dist",
+    };
     const browser = await chromium.launch();
     const opened = await browser.newContext(context);
     const foreign: string[] = [];
@@ -60,7 +76,7 @@ export async function openSite(options: SiteOptions): Promise<OpenedSite> {
         if (url.origin === siteUrl) {
             await (url.pathname === "/api/message"
                 ? answerForm(route, mail, posted)
-                : serve(route, distPath(url.pathname), switcher));
+                : serve(route, distPath(url.pathname, served.root), served));
             return;
         }
         foreign.push(url.href);
@@ -82,13 +98,13 @@ async function answerForm(
 async function serve(
     route: Route,
     path: string,
-    switcher: string,
+    { switcher, root }: Served,
 ): Promise<void> {
     if (!path.endsWith(".html")) {
         await route.fulfill({ path });
         return;
     }
-    const page = existsSync(path) ? path : "dist/404.html";
+    const page = existsSync(path) ? path : `${root}/404.html`;
     const file = await fetch(new URL(`../${page}`, import.meta.url));
     const html = await file.text();
     await route.fulfill({
@@ -108,8 +124,8 @@ function withSwitcher(html: string, switcher: string): string {
         : html;
 }
 
-/** The file in dist/ that answers a path. */
-function distPath(pathname: string): string {
+/** The file in the build that answers a path. */
+function distPath(pathname: string, root: string): string {
     const file = pathname === "/" ? "index" : pathname.slice(1);
-    return file.includes(".") ? `dist/${file}` : `dist/${file}.html`;
+    return file.includes(".") ? `${root}/${file}` : `${root}/${file}.html`;
 }
