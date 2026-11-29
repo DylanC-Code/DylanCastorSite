@@ -1,0 +1,89 @@
+/*
+ * Floor IV's people and parcels: the baskets rising, the customers at the
+ * hatches, the one who leaves by the way out.
+ */
+@keyframes ground-rise {
+    0%,
+    15% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    70% {
+        transform: translateY(var(--up, -34px));
+        opacity: 1;
+    }
+    82%,
+    100% {
+        transform: translateY(calc(var(--up, -34px) - 6px));
+        opacity: 0;
+    }
+}
+
+@keyframes ground-customer {
+    0% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    30%,
+    52% {
+        transform: translateX(var(--a));
+        opacity: 1;
+    }
+    84% {
+        transform: translateX(var(--b));
+        opacity: 1;
+    }
+    90%,
+    100% {
+        transform: translateX(var(--b));
+        opacity: 0;
+    }
+}
+
+@keyframes ground-parcel {
+    0%,
+    38% {
+        opacity: 0;
+    }
+    46%,
+    100% {
+        opacity: 1;
+    }
+}
+@keyframes ground-served {
+    0%,
+    26% {
+        opacity: 0.35;
+    }
+    34%,
+    50% {
+        opacity: 1;
+    }
+    60%,
+    100% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes ground-leave {
+    0%,
+    55% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+    60% {
+        opacity: 1;
+    }
+    88% {
+        transform: translateX(var(--b));
+        opacity: 1;
+    }
+    96%,
+    100% {
+        transform: translateX(var(--b));
+        opacity: 0;
+    }
+}

@@ -1,0 +1,80 @@
+/*
+ * Floor IV's loops (floor IV handoff, reference/drawing.css): what is
+ * ongoing runs continuously, only when motion is welcome. A closed room and a
+ * picture out of view stand still (groundRooms.css).
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .ground-art .flick {
+        animation: ground-flick 4.3s ease-in-out infinite;
+    }
+    .ground-art .star {
+        animation: ground-twinkle 4s ease-in-out infinite alternate;
+    }
+    .ground-art .spin {
+        animation: ground-spin 7s linear infinite;
+    }
+    .ground-art .halt {
+        animation: ground-halt 12s infinite;
+    }
+    .ground-art .gone {
+        animation: ground-gone 12s infinite;
+    }
+    .ground-art .come {
+        animation: ground-come 12s infinite;
+    }
+    .ground-art .belt {
+        stroke-dasharray: 7 5;
+        animation: ground-dash 1.1s linear infinite;
+    }
+    .ground-art .pulse {
+        animation: ground-pulse 2.4s linear infinite;
+    }
+    .ground-art .rise {
+        animation: ground-rise 6s ease-in-out infinite;
+    }
+    .ground-art .cust {
+        animation: ground-customer 12s linear infinite;
+    }
+    .ground-art .pk {
+        animation: ground-parcel 12s linear infinite;
+    }
+    .ground-art .sv {
+        animation: ground-served 12s ease-in-out infinite;
+    }
+    .ground-art .leave {
+        animation: ground-leave 12s linear infinite;
+    }
+    .ground-art .dcr {
+        animation: ground-crane 15s ease-in-out infinite;
+    }
+    .ground-art .dbox {
+        animation: ground-crate 15s linear infinite;
+    }
+    .ground-art .bucket {
+        animation: ground-load 21s ease-in-out -6s infinite;
+    }
+    .ground-art .wl {
+        animation: ground-watch 5s linear infinite;
+    }
+    .ground-art .ring {
+        transform-box: fill-box;
+        animation: ground-ring 5s ease-in-out infinite;
+    }
+    .ground-art .ndl {
+        animation: ground-needle 7s ease-in-out infinite;
+    }
+    .ground-art .stroll {
+        animation: ground-stroll var(--dur) linear infinite;
+    }
+
+    .ground-art .wk :is(.lf, .af) {
+        animation: ground-swing 0.44s ease-in-out infinite alternate;
+    }
+    .ground-art .wk :is(.lb, .ab) {
+        animation: ground-swing 0.44s ease-in-out infinite alternate-reverse;
+    }
+}
+
+.ground-art .come {
+    opacity: 0;
+}
