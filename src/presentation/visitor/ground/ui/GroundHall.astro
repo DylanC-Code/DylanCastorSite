@@ -27,3 +27,13 @@ const { head, sign, hint, hintShort, picture, sections } = Astro.props;
         <p class="ground-hint">{hint}</p>
     </div>
 </div>
+
+<script>
+    import { initGroundHall } from "#/presentation/visitor/ground/behaviour/groundHall.ts";
+
+    for (const hall of document.querySelectorAll("[data-ground]")) {
+        if (hall instanceof HTMLElement) {
+            initGroundHall(hall);
+        }
+    }
+</script>

@@ -53,7 +53,7 @@ export function building(street: number): readonly Shape[] {
 /** The needle over the lift door, turned by the trip (`data-needle`). */
 export function needle(street: number): Shape {
     return path(`M86 ${street - 76}V${street - 91}`, "l needle", {
-        "data-needle": "",
+        "data-dial-needle": "",
         style: `transform-origin:86px ${street - 76}px`,
     });
 }

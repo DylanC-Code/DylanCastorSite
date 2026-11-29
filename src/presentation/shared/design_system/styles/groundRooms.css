@@ -89,3 +89,13 @@
         transition: none;
     }
 }
+
+/* The visitor turns round on the spot to face the way he walks. */
+.ground-art .visitor-turn {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.ground-art .visitor-turn.is-facing-left {
+    transform: scaleX(-1);
+}

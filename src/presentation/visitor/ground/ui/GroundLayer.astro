@@ -15,6 +15,8 @@ import {
     vaultLamps,
 } from "#/presentation/visitor/ground/presenters/layerVaults.ts";
 import { at } from "#/presentation/visitor/ground/presenters/shapes.ts";
+import { layerStop } from "#/presentation/visitor/ground/presenters/tripStops.ts";
+import { needleFor } from "#/presentation/visitor/ground/state/visitorTrip.ts";
 import Shapes from "#/presentation/visitor/ground/ui/Shapes.astro";
 import type { GroundLayerViewModel } from "#/presentation/visitor/ground/viewmodels/GroundRoomViewModel.ts";
 
@@ -45,6 +47,10 @@ const scene = [
 const isOpen = layer.state === "open";
 const Room = isOpen ? "a" : "g";
 const link = layer.state === "open" ? { href: layer.href, tabindex: -1 } : {};
+// On desktop: where the visitor rides to, and where the dial's needle turns.
+const trip = tall
+    ? {}
+    : { "data-stop-y": layerStop(index).y, "data-needle": needleFor(index) };
 const [washX, washWidth] = cut.frame.wash;
 const [hitX, hitWidth] = cut.frame.hit;
 const state = isOpen ? open : later;
@@ -54,6 +60,7 @@ const state = isOpen ? open : later;
     class:list={["ground-room", !isOpen && "is-later"]}
     data-room={layer.id}
     data-layer={index}
+    {...trip}
     {...link}
 >
     <rect

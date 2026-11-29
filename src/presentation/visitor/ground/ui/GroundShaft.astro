@@ -5,6 +5,7 @@ import {
     shaftHeads,
     shaftInside,
 } from "#/presentation/visitor/ground/presenters/shaftScene.ts";
+import { shaftStop } from "#/presentation/visitor/ground/presenters/tripStops.ts";
 import Shapes from "#/presentation/visitor/ground/ui/Shapes.astro";
 import type { GroundRoomViewModel } from "#/presentation/visitor/ground/viewmodels/GroundRoomViewModel.ts";
 
@@ -34,6 +35,8 @@ const isOpen = crossing.state === "open";
 const Room = isOpen ? "a" : "g";
 const link =
     crossing.state === "open" ? { href: crossing.href, tabindex: -1 } : {};
+// On desktop: where the visitor walks to on the street.
+const trip = tall ? {} : { "data-stop-x": shaftStop(index).x };
 const [headHalf, headHeight] = sizes.hitHead;
 const state = isOpen ? open : later;
 const head = `translate(${x} ${street}) scale(${sizes.headScale})`;
@@ -43,6 +46,7 @@ const head = `translate(${x} ${street}) scale(${sizes.headScale})`;
     class:list={["ground-room", !isOpen && "is-later"]}
     data-room={crossing.id}
     data-crossing={index}
+    {...trip}
     {...link}
 >
     {inside.window !== null && (
