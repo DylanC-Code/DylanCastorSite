@@ -1,10 +1,10 @@
 import { isReplyAddress } from "#/domain/message/incoming.ts";
 
 /**
- * A message written on the page (the agencies postcard, the brands letter
- * slot): an optional front, the writing side, sending, then posted or failed.
- * Pure: each page's DOM glue only shows a state. "Posted" is reached from one
- * place only: a send that answered ok.
+ * A message written on the page (the agencies postcard, the brands letter slot,
+ * floor IV's telegram): an optional front, the writing side, sending, then
+ * posted or failed. Pure: each page's DOM glue only shows a state. "Posted" is
+ * reached from one place only: a send that answered ok.
  */
 type MessagePhase = "front" | "writing" | "sending" | "posted" | "failed";
 

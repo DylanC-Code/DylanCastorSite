@@ -1,0 +1,114 @@
+---
+import DataLine from "#/presentation/visitor/shared/message/ui/DataLine.astro";
+import NoScriptEmail from "#/presentation/visitor/shared/message/ui/NoScriptEmail.astro";
+import TrapField from "#/presentation/visitor/shared/message/ui/TrapField.astro";
+import type { TelegramViewModel } from "#/presentation/visitor/ground/viewmodels/TelegramViewModel.ts";
+
+/**
+ * The telegram: a blank on paper, the site's third form. The same three
+ * fields, robot checks and sending as the postcard and the letter slot;
+ * once sent, "On the wire" in place of the fields. Without script it cannot
+ * send: the site's "Email me at" line shows in its place.
+ */
+type Props = TelegramViewModel;
+
+const {
+    to,
+    tag,
+    fields,
+    send,
+    sent,
+    again,
+    plain,
+    emailHref,
+    dataLine,
+    errors,
+    noScript,
+} = Astro.props;
+---
+
+<div class="telegram" data-telegram data-state="writing">
+    <p class="telegram-head">
+        <span class="telegram-to">{to}</span>
+        <span class="telegram-tag">{tag}</span>
+    </p>
+    <form class="telegram-form" method="post" data-telegram-form>
+        <TrapField />
+        <label for="telegram-message" class="telegram-label">
+            {fields.messageLabel}
+        </label>
+        <textarea
+            id="telegram-message"
+            name="message"
+            rows="4"
+            class="telegram-message"
+            placeholder={fields.messagePlaceholder}
+            data-telegram-message
+        ></textarea>
+        <div class="telegram-boxes">
+            <label class="telegram-box">
+                <span class="telegram-label">{fields.replyLabel}</span>
+                <input
+                    name="replyTo"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder={fields.replyPlaceholder}
+                    aria-describedby="telegram-reply-error"
+                    data-telegram-reply
+                />
+            </label>
+            <label class="telegram-box">
+                <span class="telegram-label">{fields.fromLabel}</span>
+                <input
+                    name="from"
+                    type="text"
+                    autocomplete="organization"
+                    placeholder={fields.fromPlaceholder}
+                    data-telegram-from
+                />
+            </label>
+        </div>
+        <p
+            id="telegram-reply-error"
+            class="telegram-error"
+            data-telegram-reply-error
+            hidden
+        >
+            {errors.replyTo}
+        </p>
+        <div class="telegram-foot">
+            <button type="submit" class="telegram-button">
+                {send}
+            </button>
+            <div class="telegram-small">
+                <p>
+                    {plain.before} <a href={emailHref}>{plain.label}</a> ·
+                </p>
+                <DataLine {...dataLine} />
+            </div>
+        </div>
+        <p class="telegram-error" data-telegram-failed hidden>
+            {errors.failed[0]}
+            <a href={emailHref}>{errors.failed[1]}</a>
+            {errors.failed[2]}
+        </p>
+    </form>
+    <div class="telegram-sent" data-telegram-sent>
+        <p class="telegram-cap">{sent[0]}</p>
+        <p class="telegram-words">
+            {sent[1]} {sent[2]}
+        </p>
+        <button type="button" class="telegram-button" data-telegram-again>
+            {again}
+        </button>
+    </div>
+    <p
+        class="sr-only"
+        aria-live="polite"
+        data-telegram-news
+        data-posted={`${sent[1]} ${sent[2]}`}
+        data-failed={errors.failed.join("")}
+    ></p>
+</div>
+<NoScriptEmail {...noScript} />

@@ -74,6 +74,9 @@
 @import "./groundPage.css";
 @import "./groundSections.css";
 @import "./groundCards.css";
+@import "./groundAsk.css";
+@import "./groundTelegram.css";
+@import "./groundTelegramFoot.css";
 @import "./lanternPlate.css";
 @import "./plateTabs.css";
 @import "./detailsCabinet.css";

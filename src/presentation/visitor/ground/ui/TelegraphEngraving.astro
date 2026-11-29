@@ -1,0 +1,22 @@
+---
+import VisitorFigure from "#/presentation/visitor/floor/ui/VisitorFigure.astro";
+import { telegraph } from "#/presentation/visitor/ground/presenters/telegraphEngraving.ts";
+import Shapes from "#/presentation/visitor/ground/ui/Shapes.astro";
+
+/** The gentleman by a telegraph pole; a signal travels along its wire. */
+interface Props {
+    label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<svg
+    class="ground-art ground-engraving"
+    viewBox="0 0 300 130"
+    role="img"
+    aria-label={label}
+>
+    <Shapes shapes={telegraph} />
+    <VisitorFigure x={26} y={51} width={37.2} height={69.4} />
+</svg>

@@ -1,0 +1,69 @@
+/*
+ * Floor IV's ask (handoff, "The ask"): the question, its line and the
+ * engraving on the dark ground; the telegram beside it, 5fr 6fr, 64px
+ * apart. Below 1000px the telegram goes under its question, 560px at most;
+ * on a phone the question is 30px and the telegram's boxes stack.
+ */
+.ground-ask {
+    display: grid;
+    gap: 40px;
+    margin-top: 76px;
+}
+
+.ground-ask-title {
+    margin: 0;
+    color: var(--color-ink);
+    font: 400 30px / 1.1 var(--font-display);
+}
+
+.ground-ask-title em {
+    display: block;
+    color: var(--color-accent);
+    font-style: italic;
+}
+
+.ground-ask-lead {
+    max-width: 24em;
+    margin: 16px 0 0;
+    color: var(--color-ink-muted);
+    font: 400 17px / 1.6 var(--font-sans);
+}
+
+.ground-engraving {
+    width: min(100%, 300px);
+    margin-top: 30px;
+}
+
+@media (min-width: 48rem) {
+    .ground-ask {
+        margin-top: 90px;
+    }
+
+    .ground-ask-title {
+        font-size: clamp(30px, 3.6vw, 44px);
+    }
+
+    .ground-ask .telegram {
+        max-width: 560px;
+    }
+}
+
+@media (min-width: 62.5rem) {
+    .ground-ask {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 40px 64px;
+        align-items: center;
+        margin-top: 120px;
+    }
+
+    .ground-ask .telegram {
+        max-width: none;
+    }
+}
+
+/* Without script the telegram cannot send: "Email me at" shows instead. */
+@media (scripting: none) {
+    .ground-ask .telegram {
+        display: none;
+    }
+}

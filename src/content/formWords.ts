@@ -4,10 +4,10 @@ import metaJson from "#/content/meta.json";
 import type { NoScriptEmailViewModel } from "#/presentation/visitor/shared/message/viewmodels/NoScriptEmailViewModel.ts";
 
 /**
- * What both forms (the agencies postcard, the brands letter slot) say the same:
- * the link to "Your data" under them, from `legal.json`, and their two error
- * sentences and the line shown instead of them without script, from
- * `meta.json`.
+ * What the three forms (the agencies postcard, the brands letter slot, floor
+ * IV's telegram) say the same: the link to "Your data" under them, from
+ * `legal.json`, and their two error sentences and the line shown instead of
+ * them without script, from `meta.json`.
  */
 const { replyTo, failed } = metaJson.formErrors;
 const [before = "", link = "", after = ""] = failed;

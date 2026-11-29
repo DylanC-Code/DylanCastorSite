@@ -1,6 +1,7 @@
 /**
- * What a form posts (the agencies postcard, the brands letter slot), and the
- * robot checks it must pass before anything is sent. Pure: no Worker API here.
+ * What a form posts (the agencies postcard, the brands letter slot, floor IV's
+ * telegram), and the robot checks it must pass before anything is sent. Pure:
+ * no Worker API here.
  */
 export interface Incoming {
     readonly message: string;
