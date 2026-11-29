@@ -1,0 +1,16 @@
+---
+import type { Shape } from "#/presentation/visitor/ground/presenters/shapes.ts";
+
+/** Draws a floor IV drawing given as data (presenters/shapes.ts). */
+interface Props {
+    shapes: readonly Shape[];
+}
+
+const { shapes } = Astro.props;
+---
+
+{shapes.map(({ tag: Tag, attrs, children }) => (
+    <Tag {...attrs}>
+        {children !== undefined && <Astro.self shapes={children} />}
+    </Tag>
+))}
