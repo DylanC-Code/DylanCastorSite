@@ -1,0 +1,108 @@
+---
+import {
+    galleryScene,
+    vaultObjects,
+} from "#/presentation/visitor/ground/presenters/galleryScene.ts";
+import {
+    type CutGeometry,
+    floorOf,
+    layerTop,
+} from "#/presentation/visitor/ground/presenters/groundGeometry.ts";
+import { galleryFloor } from "#/presentation/visitor/ground/presenters/galleryFloor.ts";
+import {
+    vaultBacks,
+    vaultInks,
+    vaultLamps,
+} from "#/presentation/visitor/ground/presenters/layerVaults.ts";
+import { at } from "#/presentation/visitor/ground/presenters/shapes.ts";
+import Shapes from "#/presentation/visitor/ground/ui/Shapes.astro";
+import type { GroundLayerViewModel } from "#/presentation/visitor/ground/viewmodels/GroundRoomViewModel.ts";
+
+/**
+ * One layer of the cut, a room: its vaults, lamps and gallery, its name in
+ * the first vault. Open, it is a link (out of the tab order: the sections
+ * are the page's nav); coming later, it is not, and its lamps are out.
+ * `tall` is the phone's picture: the state under the name, no few words.
+ */
+interface Props {
+    cut: CutGeometry;
+    layer: GroundLayerViewModel;
+    index: number;
+    /** "Open" or "Open →", and "Coming later". */
+    open: string;
+    later: string;
+    tall: boolean;
+}
+
+const { cut, layer, index, open, later, tall } = Astro.props;
+const top = layerTop(cut, index);
+const scene = [
+    at(0, floorOf(cut, index), [
+        ...galleryScene(index, cut),
+        ...(tall ? [] : vaultObjects(index)),
+    ]),
+];
+const isOpen = layer.state === "open";
+const Room = isOpen ? "a" : "g";
+const link = layer.state === "open" ? { href: layer.href, tabindex: -1 } : {};
+const [washX, washWidth] = cut.frame.wash;
+const [hitX, hitWidth] = cut.frame.hit;
+const state = isOpen ? open : later;
+---
+
+<Room
+    class:list={["ground-room", !isOpen && "is-later"]}
+    data-room={layer.id}
+    data-layer={index}
+    {...link}
+>
+    <rect
+        class="wash"
+        x={washX}
+        y={top + 2}
+        width={washWidth}
+        height={cut.layerHeight - 6}
+    ></rect>
+    <Shapes shapes={vaultBacks(cut, index)} />
+    <Shapes shapes={vaultInks(cut, index)} />
+    <g class="lamps">
+        <Shapes shapes={vaultLamps(cut, index)} />
+    </g>
+    <g class="scene">
+        <Shapes shapes={scene} />
+    </g>
+    {tall ? (
+        <>
+            <text class="sc small" x="13" y={top + 35}>
+                {layer.label}
+            </text>
+            <text class="nm name big small" x="12" y={top + 54}>
+                {layer.name}
+            </text>
+            <text class="sc st small" x="13" y={top + 68}>
+                {state}
+            </text>
+        </>
+    ) : (
+        <>
+            <text class="sc" x="139" y={top + 30}>
+                {layer.label}
+                <tspan class="st"> · {state}</tspan>
+            </text>
+            <text class="nm name big" x="138" y={top + 54}>
+                {layer.name}
+            </text>
+            <text class="words" x="139" y={top + 69}>
+                {layer.line}
+            </text>
+        </>
+    )}
+    <Shapes shapes={galleryFloor(cut, index)} />
+    <rect
+        class="hit"
+        x={hitX}
+        y={top}
+        width={hitWidth}
+        height={cut.layerHeight}
+    ></rect>
+</Room>

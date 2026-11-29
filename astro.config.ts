@@ -1,6 +1,6 @@
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 
 import searchListing from "./src/content/searchListing.json" with { type: "json" };
 
@@ -52,6 +52,18 @@ export default defineConfig({
     trailingSlash: "never",
     build: { format: "file" },
     integrations: [sitemap({ filter: isListed })],
+    // The fixture build (bun run build:fixture, into dist_fixture/) builds floor
+    // IV with some rooms open, to test them while no room is open in its data.
+    // The site's own build never sets it.
+    env: {
+        schema: {
+            GROUND_FIXTURE: envField.boolean({
+                context: "server",
+                access: "public",
+                default: false,
+            }),
+        },
+    },
     vite: { plugins: [tailwindcss()] },
     fonts: [
         {

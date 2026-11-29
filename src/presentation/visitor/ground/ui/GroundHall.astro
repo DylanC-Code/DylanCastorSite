@@ -1,0 +1,29 @@
+---
+import FloorHead from "#/presentation/visitor/floor/ui/FloorHead.astro";
+import FloorSign from "#/presentation/visitor/floor/ui/FloorSign.astro";
+import GroundCut from "#/presentation/visitor/ground/ui/GroundCut.astro";
+import GroundDefs from "#/presentation/visitor/ground/ui/GroundDefs.astro";
+import GroundTall from "#/presentation/visitor/ground/ui/GroundTall.astro";
+import type { GroundHallViewModel } from "#/presentation/visitor/ground/viewmodels/GroundHallViewModel.ts";
+
+/**
+ * Floor IV's hall, "The ground": floor I's head and sign, then its own
+ * picture (the ground under the street, cut open: five layers, four
+ * crossings), its sections and its telegram. It explains nothing in depth:
+ * it sends the visitor to the topics.
+ */
+type Props = GroundHallViewModel;
+
+const { head, sign, hint, hintShort, picture, sections } = Astro.props;
+---
+
+<div class="ground page" data-ground>
+    <FloorHead head={head} hintShort={hintShort} />
+    <div class="ground-picture" data-ground-picture>
+        <FloorSign {...sign} />
+        <GroundDefs />
+        <GroundCut {...picture} />
+        <GroundTall {...picture} openArrow={sections.open} />
+        <p class="ground-hint">{hint}</p>
+    </div>
+</div>
