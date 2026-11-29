@@ -1,0 +1,121 @@
+{
+    "floor": "IV",
+    "id": "ground",
+    "status": "Design state 29 Nov 2026. Every word is locked by Dylan. Every room is \"later\": no room has its page yet. Deliver opens first; its page and its address are not designed.",
+    "head": {
+        "title": ["Infrastructure."],
+        "intro": "Pipelines that check every change, and servers that stay fast and up."
+    },
+    "sign": {
+        "left": "Floor IV",
+        "middle": "The ground",
+        "right": "Servers and pipelines"
+    },
+    "picture": {
+        "navLabel": "Topics on this floor",
+        "label": "The ground under the street, cut open: five layers and four crossings",
+        "hint": "Pick a lit room · the visitor takes you there",
+        "layer": "Layer {number}",
+        "open": "Open",
+        "later": "Coming later"
+    },
+    "layers": [
+        {
+            "id": "applications",
+            "number": 5,
+            "name": "Applications",
+            "line": "This site, and the apps beside it.",
+            "state": "later"
+        },
+        {
+            "id": "services",
+            "number": 4,
+            "name": "Services",
+            "line": "What every app needs.",
+            "state": "later"
+        },
+        {
+            "id": "cluster",
+            "number": 3,
+            "name": "Cluster",
+            "line": "Several servers, working as one.",
+            "state": "later"
+        },
+        {
+            "id": "network",
+            "number": 2,
+            "name": "Network",
+            "line": "What is public, what is private.",
+            "state": "later"
+        },
+        {
+            "id": "machines",
+            "number": 1,
+            "name": "Machines",
+            "line": "Rented servers, set up from code.",
+            "state": "later"
+        }
+    ],
+    "crossings": [
+        {
+            "id": "deliver",
+            "name": "Deliver",
+            "line": "From a commit to the servers.",
+            "state": "later",
+            "opensFirst": true
+        },
+        {
+            "id": "watch",
+            "name": "Watch",
+            "line": "Knowing when something is wrong.",
+            "state": "later"
+        },
+        {
+            "id": "secure",
+            "name": "Secure",
+            "line": "Who can get in, and how far.",
+            "state": "later"
+        },
+        {
+            "id": "recover",
+            "name": "Recover",
+            "line": "Backups, and a restore I have tried.",
+            "state": "later"
+        }
+    ],
+    "sections": {
+        "layers": "Five layers, from the street down",
+        "crossings": "Four crossings, through every layer",
+        "open": "Open →",
+        "later": "Coming later"
+    },
+    "ask": {
+        "title": ["A question", "about this floor?"],
+        "titleNote": "The second part is set in italic, in the accent colour, on its own line.",
+        "lead": "Write it on the form and send it by wire.",
+        "engravingLabel": "The gentleman by a telegraph pole; a signal travels along its wire",
+        "telegram": {
+            "to": "To Dylan Castor",
+            "tag": "Floor IV · by wire",
+            "messageLabel": "Your message",
+            "messagePlaceholder": "Our servers need…",
+            "replyLabel": "Reply to",
+            "replyPlaceholder": "your email",
+            "fromLabel": "From (if you like)",
+            "fromPlaceholder": "your name, your company",
+            "send": "Send it by wire",
+            "sent": ["On the wire", "I will reply", "to your email."],
+            "again": "Write another",
+            "sharedWords": "\"Or email me directly\", \"How your data is used\" and the failure sentences are the site's own, shared by the three forms: not repeated here."
+        }
+    },
+    "phone": {
+        "hint": "Tap a lit room · its page opens",
+        "signRight": "Servers · pipelines"
+    },
+    "notDecided": [
+        "The address (slug) and the page of each room. Deliver is first; nothing of its page is designed yet. Do not invent a slug.",
+        "The page's title and description for search engines: ask Dylan when the floor is published.",
+        "A room that opens gets \"state\": \"open\" and its slug, as in floor1.json. No scene name is needed: each room's drawing is fixed by its id."
+    ]
+}
