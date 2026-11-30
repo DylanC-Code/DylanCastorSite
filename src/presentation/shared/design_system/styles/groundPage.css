@@ -20,8 +20,10 @@
     display: none;
 }
 
+/* The building stands right under the sign: its walls meet the sign's
+   border (Dylan, 30 Nov). */
 .ground-tall {
-    margin-top: 10px;
+    margin-top: 0;
 }
 
 .ground-hint {
@@ -85,6 +87,6 @@
     }
 
     .ground-cut {
-        margin-top: 10px;
+        margin-top: 0;
     }
 }
