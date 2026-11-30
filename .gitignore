@@ -20,6 +20,9 @@ Thumbs.db
 # Screenshots the browser tests take, for review.
 browser_tests/screenshots/
 
+# The fixture build (bun run build:fixture): floor IV with rooms open, tests only.
+dist_fixture/
+
 # The form Worker's dry-run bundle (bun run worker:bundle) and wrangler's cache.
 dist_worker/
 .wrangler/

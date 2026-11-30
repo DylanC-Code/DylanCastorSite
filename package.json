@@ -8,7 +8,8 @@
     },
     "scripts": {
         "build": "astro build",
-        "check": "bun run --parallel fmt:check lint typecheck knip && bun run test && bun run build && bun run worker:bundle && bun run test:browser",
+        "build:fixture": "GROUND_FIXTURE=true astro build --outDir dist_fixture",
+        "check": "astro sync && bun run --parallel fmt:check lint typecheck knip && bun run test && bun run build && bun run build:fixture && bun run worker:bundle && bun run test:browser",
         "dev": "astro dev --host 0.0.0.0",
         "fmt": "oxfmt . && prettier --write --log-level warn \"src/**/*.astro\"",
         "fmt:check": "oxfmt --check . && prettier --check --log-level warn \"src/**/*.astro\"",

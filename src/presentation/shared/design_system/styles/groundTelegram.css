@@ -1,0 +1,101 @@
+/*
+ * The telegram: a blank on paper, a double ink border and a soft shadow.
+ * "Your message" on ruled lines 28px apart, typed in capitals as on a
+ * telegram (its example in Caslon italic); two boxed fields; the ink button,
+ * copper under the mouse. Once sent, "On the wire" takes the fields' place.
+ */
+.telegram {
+    box-sizing: border-box;
+    display: grid;
+    gap: 16px;
+    padding: 22px 18px 20px;
+    background: var(--color-paper);
+    box-shadow:
+        inset 0 0 0 1.3px var(--color-paper-ink),
+        inset 0 0 0 5px var(--color-paper),
+        inset 0 0 0 6px rgb(27 26 24 / 0.4),
+        0 18px 50px rgb(0 0 0 / 0.45);
+    color: var(--color-paper-ink);
+}
+
+.telegram-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1.3px solid var(--color-paper-ink);
+}
+
+.telegram-to {
+    font: italic 400 20px / 1.2 var(--font-display);
+}
+
+:is(.telegram-tag, .telegram-label, .telegram-cap) {
+    color: var(--color-paper-copper);
+    font: 600 9.5px / 1.3 var(--font-sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.telegram-form {
+    display: grid;
+    gap: 16px;
+}
+
+.telegram-message {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 112px;
+    margin-top: -11px;
+    padding: 0;
+    border: 0;
+    background: repeating-linear-gradient(
+        transparent 0 26.7px,
+        rgb(27 26 24 / 0.32) 26.7px 28px
+    );
+    color: var(--color-paper-ink);
+    font: 400 15.5px / 28px var(--font-sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    resize: vertical;
+}
+
+.telegram-boxes {
+    display: grid;
+    gap: 16px 22px;
+}
+
+.telegram-box {
+    display: grid;
+    gap: 5px;
+    padding: 8px 10px 4px;
+    box-shadow: inset 0 0 0 1px rgb(27 26 24 / 0.5);
+}
+
+.telegram-box input {
+    padding: 4px 0 2px;
+    border: 0;
+    background: transparent;
+    color: var(--color-paper-ink);
+    font: 400 17px / 1.5 var(--font-display);
+}
+
+.telegram :is(textarea, input)::placeholder {
+    color: rgb(27 26 24 / 0.4);
+    font: italic 400 17px / 28px var(--font-display);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.telegram :is(textarea, input):focus-visible {
+    outline: none;
+    box-shadow: 0 2px 0 var(--color-paper-copper);
+}
+
+.telegram-error {
+    margin: 0;
+    color: #9a2f22;
+    font: 400 14px / 1.5 var(--font-sans);
+}

@@ -1,0 +1,82 @@
+---
+/**
+ * The light and the patterns every drawing of floor IV fills with, once per
+ * page: the halo of a lamp, the five beds of the ground, the cobbles. Kept in
+ * a sized-down SVG, never `display: none`, so the pictures (one of which is
+ * hidden at any width) can still paint with them.
+ */
+const bed = "rgb(227 154 106 / 0.38)";
+---
+
+<svg class="ground-defs" aria-hidden="true" focusable="false">
+    <defs>
+        <radialGradient id="ground-halo">
+            <stop
+                offset="0"
+                stop-color="rgb(248 196 146)"
+                stop-opacity="0.46"
+            ></stop>
+            <stop
+                offset="0.45"
+                stop-color="rgb(227 154 106)"
+                stop-opacity="0.14"
+            ></stop>
+            <stop
+                offset="1"
+                stop-color="rgb(227 154 106)"
+                stop-opacity="0"
+            ></stop>
+        </radialGradient>
+        <pattern
+            id="ground-bed-0"
+            width="9"
+            height="9"
+            patternUnits="userSpaceOnUse"
+        >
+            <circle cx="2" cy="2" r="0.7" fill={bed}></circle>
+            <circle cx="6.5" cy="6.5" r="0.7" fill={bed}></circle>
+        </pattern>
+        <pattern
+            id="ground-bed-1"
+            width="7"
+            height="7"
+            patternUnits="userSpaceOnUse"
+        >
+            <path d="M0 7L7 0" class="f"></path>
+        </pattern>
+        <pattern
+            id="ground-bed-2"
+            width="16"
+            height="8"
+            patternUnits="userSpaceOnUse"
+        >
+            <path d="M1 2h7M9 6h6" class="f"></path>
+        </pattern>
+        <pattern
+            id="ground-bed-3"
+            width="22"
+            height="16"
+            patternUnits="userSpaceOnUse"
+        >
+            <ellipse cx="6" cy="4" rx="4" ry="2.4" class="f"></ellipse>
+            <ellipse cx="16" cy="11" rx="4.5" ry="2.6" class="f"></ellipse>
+            <circle cx="17" cy="3" r="1.2" class="f"></circle>
+        </pattern>
+        <pattern
+            id="ground-bed-4"
+            width="9"
+            height="9"
+            patternUnits="userSpaceOnUse"
+        >
+            <path d="M0 0L9 9M9 0L0 9" class="f"></path>
+        </pattern>
+        <pattern
+            id="ground-cobbles"
+            width="13"
+            height="7"
+            patternUnits="userSpaceOnUse"
+        >
+            <path d="M1 7a5.5 5.5 0 0 1 11 0" class="f"></path>
+        </pattern>
+    </defs>
+</svg>

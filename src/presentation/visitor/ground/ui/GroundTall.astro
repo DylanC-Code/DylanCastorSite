@@ -1,0 +1,67 @@
+---
+import VisitorFigure from "#/presentation/visitor/floor/ui/VisitorFigure.astro";
+import {
+    bedrock,
+    groundBeds,
+} from "#/presentation/visitor/ground/presenters/street/groundBeds.ts";
+import { phoneHouse } from "#/presentation/visitor/ground/presenters/street/phoneHouse.ts";
+import { phoneSky } from "#/presentation/visitor/ground/presenters/street/streetSky.ts";
+import { tallGeometry as cut } from "#/presentation/visitor/ground/presenters/tallGeometry.ts";
+import GroundLayer from "#/presentation/visitor/ground/ui/GroundLayer.astro";
+import GroundShaft from "#/presentation/visitor/ground/ui/GroundShaft.astro";
+import Shapes from "#/presentation/visitor/ground/ui/Shapes.astro";
+import type { GroundPictureViewModel } from "#/presentation/visitor/ground/viewmodels/GroundHallViewModel.ts";
+
+/**
+ * The phone's picture, 358 × 654: the same cut redrawn tall (PHONE.md), not
+ * the desktop's shrunk. The same galleries and shafts with the phone's
+ * numbers; no lift, no end vaults, no street lamps or passer-by. A tap on an
+ * open room opens its page at once: the gentleman stays by the door.
+ */
+interface Props extends GroundPictureViewModel {
+    /** "Open →", under a layer's name on a phone. */
+    openArrow: string;
+}
+
+const { label, open, openArrow, later, layers, crossings } = Astro.props;
+const { street } = cut;
+const figure = { width: 26.4, height: 49.3 };
+---
+
+<svg
+    class="ground-art ground-tall"
+    viewBox={`0 0 ${cut.width} ${cut.height}`}
+    role="group"
+    aria-label={label}
+    data-ground-tall
+>
+    <g aria-hidden="true">
+        <Shapes shapes={phoneSky()} />
+        <Shapes shapes={groundBeds(cut)} />
+        {layers.map((layer, index) => (
+            <GroundLayer
+                cut={cut}
+                layer={layer}
+                index={index}
+                open={openArrow}
+                later={later}
+                tall
+            />
+        ))}
+        {crossings.map((crossing, index) => (
+            <GroundShaft
+                cut={cut}
+                crossing={crossing}
+                index={index}
+                open={open}
+                later={later}
+                tall
+                picture="ground-tall"
+            />
+        ))}
+        <Shapes shapes={phoneHouse(street)} />
+        <VisitorFigure x={46} y={street - figure.height} {...figure} />
+        <path class="l" d={`M0 ${street}H${cut.width}`}></path>
+        <Shapes shapes={bedrock(cut)} />
+    </g>
+</svg>

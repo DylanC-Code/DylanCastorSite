@@ -14,9 +14,10 @@ const endpoint = "/api/message";
 
 /**
  * The one place that sends a message (the agencies postcard, the brands letter
- * slot): to the form Worker, which mails Dylan's own inbox. Only an answer of
- * success is "ok"; a refusal, an error, no network or no answer within 15
- * seconds is "failed", so a page never says "posted" for a message nobody got.
+ * slot, floor IV's telegram): to the form Worker, which mails Dylan's own
+ * inbox. Only an answer of success is "ok"; a refusal, an error, no network or
+ * no answer within 15 seconds is "failed", so a page never says "posted" for a
+ * message nobody got.
  */
 export async function sendMessage(
     outgoing: OutgoingMessage,

@@ -1,8 +1,10 @@
 # interfaces/form_worker
 
 The form Worker: the Cloudflare Worker on `dylancastor.com/api/message` that
-both forms (the agencies postcard, the brands letter slot) post to. The only
-part of the site that does not run in the cluster (launch decisions, section 2).
+the site's three forms (the agencies postcard, the brands letter slot, floor
+IV's telegram) post to. They post the same fields; the mail does not say which
+form sent it. The only part of the site that does not run in the cluster
+(launch decisions, section 2).
 
 Accepts: a JSON POST from the site's own pages, `{ message, replyTo, from,
 website, writingMs }`. It runs the robot checks (`domain/message/`), the

@@ -1,0 +1,127 @@
+import type { CutGeometry } from "#/presentation/visitor/ground/presenters/groundGeometry.ts";
+
+/**
+ * The desktop picture, 1100 × 726 (handoff, "Geometry"): five layers 92 high
+ * from y 216, the four shafts 40 wide, the three great things of each gallery
+ * at x 508, 684 and 860, and the end vault's at 1015.
+ */
+const centres = [508, 684, 860] as const;
+/** Where the end vault's object stands (desktop only). */
+export const endVaultX = 1015;
+
+export const cutGeometry: CutGeometry = {
+    frame: {
+        waves: {
+            step: 20,
+            count: 54,
+            amplitude: [3.2, 1.8],
+            frequency: [0.55, 1.3],
+        },
+        rock: { count: 23, step: 38, spread: 16, jag: 7, depth: 32 },
+        joints: [17, 9],
+        flushFirst: true,
+        floorTo: 1062,
+        ticks: true,
+        wash: [114, 948],
+        hit: [114, 948],
+        lamp: {
+            stem: 7,
+            half: 3.5,
+            depth: 7,
+            haloDrop: 14,
+            halo: 56,
+            firstHalo: 56,
+            firstX: 326,
+            vaults: 4,
+        },
+    },
+    crossing: {
+        headScale: 0.86,
+        nameAbove: 108,
+        stateAbove: 95,
+        hitHead: [44, 124],
+        hitShaft: 20,
+        crate: {
+            ropeTop: 600,
+            clipAbove: 70,
+            hook: 20,
+            hookHalf: 4,
+            slingTop: 25,
+            slingHalf: 9,
+            boxTop: 31,
+            half: 12,
+            height: 19,
+            glow: 13,
+            seal: 4.2,
+            ring: 6.5,
+            above: 50,
+        },
+        light: { r: 4.5, glow: 40, stalk: 9 },
+        grille: { bars: [-12, -4, 4, 12], knob: 4 },
+        well: {
+            ladderHalf: 13,
+            rungStep: 12,
+            ropeTop: 600,
+            clipAbove: 44,
+            hook: 24,
+            bailHalf: 8,
+            bailTop: 32,
+            bailPeak: 18,
+            half: 9,
+            height: 17,
+            taper: 2.5,
+            above: 52,
+        },
+    },
+    width: 1100,
+    height: 726,
+    street: 186,
+    streetFrom: 30,
+    streetTo: 1075,
+    cobbles: 14,
+    layerTop: 216,
+    layerHeight: 92,
+    floor: 78,
+    spring: 28,
+    rise: 20,
+    outer: 7,
+    bays: [
+        [114, 400],
+        [440, 576],
+        [616, 752],
+        [792, 928],
+        [968, 1062],
+    ],
+    shafts: [420, 596, 772, 948],
+    shaftHalf: 20,
+    bottom: 676,
+    gallery: {
+        centres,
+        from: 448,
+        to: 930,
+        hatch: 24,
+        counterFoot: 44,
+        customer: { from: -58, at: 44, on: 118 },
+        basket: { dx: 28, rise: 36 },
+        benchLegs: Array.from({ length: 9 }, (_, leg) => 462 + leg * 56),
+        wheel: 25,
+        beltUpper: [
+            [372, -27],
+            [508, -53],
+            [860, -53],
+            [endVaultX, -27],
+        ],
+        beltLower: [
+            [endVaultX, -3],
+            [372, -3],
+        ],
+        wires: [392, ...centres, endVaultX],
+        sag: 5,
+        boiler: 24,
+        pipe: [
+            [448, -28],
+            [1014, -28],
+            [1014, -66],
+        ],
+    },
+};

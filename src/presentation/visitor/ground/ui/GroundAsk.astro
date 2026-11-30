@@ -1,0 +1,24 @@
+---
+import TelegraphEngraving from "#/presentation/visitor/ground/ui/TelegraphEngraving.astro";
+import Telegram from "#/presentation/visitor/ground/ui/Telegram.astro";
+import type { GroundAskViewModel } from "#/presentation/visitor/ground/viewmodels/GroundAskViewModel.ts";
+
+/**
+ * "A question about this floor?": on the dark ground the question, its line
+ * and the engraving; beside it (under it below 1000px) the telegram.
+ */
+type Props = GroundAskViewModel;
+
+const { title, lead, engravingLabel, telegram } = Astro.props;
+---
+
+<section class="ground-ask" aria-labelledby="ground-ask-title">
+    <div>
+        <h2 id="ground-ask-title" class="ground-ask-title">
+            {title[0]} <em>{title[1]}</em>
+        </h2>
+        <p class="ground-ask-lead">{lead}</p>
+        <TelegraphEngraving label={engravingLabel} />
+    </div>
+    <Telegram {...telegram} />
+</section>

@@ -1,0 +1,92 @@
+/*
+ * The telegram's foot and its sent state: the ink button with "Or email me
+ * directly · How your data is used" at its right, and "On the wire".
+ */
+.telegram-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    margin-top: 4px;
+}
+
+.telegram-button {
+    padding: 13px 20px 12px;
+    border: 0;
+    background: var(--color-paper-ink);
+    color: var(--color-paper);
+    font: 600 10.5px / 1 var(--font-sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.telegram-button:is(:hover, :focus-visible) {
+    background: var(--color-paper-copper);
+}
+
+.telegram-small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 4px;
+    color: rgb(27 26 24 / 0.66);
+    font: 400 13px / 1.5 var(--font-sans);
+}
+
+.telegram-small p,
+.ground-ask .telegram .telegram-small .data-line {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.telegram a,
+.ground-ask .telegram .telegram-small .data-line a {
+    color: var(--color-paper-copper);
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+}
+
+.telegram-sent {
+    display: none;
+    gap: 4px;
+    justify-items: center;
+    padding: 30px 0 20px;
+    text-align: center;
+}
+
+.telegram-cap,
+.telegram-words {
+    margin: 0;
+}
+
+.telegram-words {
+    font: italic 400 26px / 1.25 var(--font-display);
+}
+
+.telegram-sent .telegram-button {
+    margin-top: 18px;
+}
+
+.telegram[data-state="posted"] .telegram-form {
+    display: none;
+}
+
+.telegram[data-state="posted"] .telegram-sent {
+    display: grid;
+}
+
+@media (min-width: 48rem) {
+    .telegram {
+        padding: 26px 28px 24px;
+    }
+
+    .telegram-message {
+        font-size: 15.5px;
+    }
+
+    .telegram-boxes {
+        grid-template-columns: 1fr 1fr;
+    }
+}

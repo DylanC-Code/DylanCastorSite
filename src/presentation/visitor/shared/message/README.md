@@ -1,7 +1,8 @@
 # presentation/visitor/shared/message
 
-A message written on the page and sent from it: the agencies postcard and the
-brands letter slot share its states and its one sending function.
+A message written on the page and sent from it: the agencies postcard, the
+brands letter slot and floor IV's telegram share its states and its one sending
+function.
 
 Accepts: `messageState.ts` (front, writing, sending, posted or failed, with
 "Reply to" checked), `sendMessage()`, `NoScriptEmail.astro`, and `DataLine.astro`: the one small

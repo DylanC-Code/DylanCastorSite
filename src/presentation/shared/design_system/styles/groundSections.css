@@ -1,0 +1,121 @@
+/*
+ * Floor IV's sections (handoff, "The sections"): five strips and four tall
+ * cards side by side, columns 1.1fr 1fr, 44px apart. Open: floor I's sign
+ * frame on the board, a link. Closed: one faint line, the drawing at 38%
+ * and still, not a link. Below 1000px the groups stack; on a phone the
+ * cards go two by two.
+ */
+.ground-sections {
+    display: grid;
+    gap: 30px;
+    margin-top: 32px;
+}
+
+.sections-group {
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+.sections-title {
+    margin: 0 0 14px;
+    color: var(--color-accent);
+    font: 600 10px / 1.4 var(--font-sans);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.sections-strips,
+.sections-cards {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sections-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ground-card {
+    box-sizing: border-box;
+    display: grid;
+    height: 100%;
+    background: var(--color-board);
+    box-shadow:
+        inset 0 0 0 1.3px rgb(227 154 106 / 0.85),
+        inset 0 0 0 5px var(--color-board),
+        inset 0 0 0 6px rgb(227 154 106 / 0.35);
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.25s;
+}
+
+a.ground-card:is(:hover, :focus-visible),
+.ground-card.is-lit {
+    background: #14181d;
+}
+
+a.ground-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.ground-card.is-later {
+    box-shadow: inset 0 0 0 1px rgb(227 154 106 / 0.35);
+}
+
+.ground-card.is-strip {
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+    gap: 0 16px;
+    align-items: center;
+    min-height: 76px;
+    padding: 8px 20px 8px 12px;
+}
+
+.ground-card.is-tall {
+    grid-template-rows: auto auto 1fr auto;
+    gap: 8px;
+    justify-items: center;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.card-drawing {
+    overflow: hidden;
+}
+
+.is-strip .card-drawing {
+    width: 104px;
+    height: 58px;
+}
+
+.is-tall .card-drawing {
+    width: 84px;
+    height: 90px;
+}
+
+.ground-card.is-later .card-drawing {
+    opacity: 0.38;
+}
+
+.ground-card.is-later .card-drawing * {
+    animation: none;
+}
+
+@media (min-width: 48rem) {
+    .ground-sections {
+        margin-top: 46px;
+    }
+
+    .sections-cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 62.5rem) {
+    .ground-sections {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 0 44px;
+    }
+}

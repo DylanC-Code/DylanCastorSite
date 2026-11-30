@@ -1,0 +1,104 @@
+/*
+ * Floor IV's steady loops: the lamps, the stars, the wheels and their belt,
+ * the bright points on the wires and the pipe, the walkers' stride.
+ */
+@keyframes ground-flick {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    43% {
+        opacity: 0.84;
+    }
+    47% {
+        opacity: 0.97;
+    }
+    52% {
+        opacity: 0.8;
+    }
+}
+@keyframes ground-twinkle {
+    from {
+        opacity: 0.2;
+    }
+    to {
+        opacity: 0.9;
+    }
+}
+@keyframes ground-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes ground-dash {
+    to {
+        stroke-dashoffset: -48;
+    }
+}
+@keyframes ground-pulse {
+    to {
+        stroke-dashoffset: -62;
+    }
+}
+@keyframes ground-swing {
+    from {
+        rotate: calc(var(--a) * -1);
+    }
+    to {
+        rotate: var(--a);
+    }
+}
+
+@keyframes ground-halt {
+    0% {
+        transform: rotate(0);
+        animation-timing-function: linear;
+    }
+    35% {
+        transform: rotate(216deg);
+        animation-timing-function: ease-out;
+    }
+    45% {
+        transform: rotate(240deg);
+    }
+    75% {
+        transform: rotate(240deg);
+        animation-timing-function: ease-in;
+    }
+    85% {
+        transform: rotate(264deg);
+        animation-timing-function: linear;
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ground-gone {
+    0%,
+    38% {
+        opacity: 1;
+    }
+    46%,
+    76% {
+        opacity: 0;
+    }
+    86%,
+    100% {
+        opacity: 1;
+    }
+}
+@keyframes ground-come {
+    0%,
+    40% {
+        opacity: 0;
+    }
+    48%,
+    74% {
+        opacity: 1;
+    }
+    84%,
+    100% {
+        opacity: 0;
+    }
+}

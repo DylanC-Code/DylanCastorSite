@@ -1,0 +1,98 @@
+---
+import type { CutGeometry } from "#/presentation/visitor/ground/presenters/groundGeometry.ts";
+import { shaftColumn } from "#/presentation/visitor/ground/presenters/shafts/shaftColumn.ts";
+import {
+    shaftHeads,
+    shaftInside,
+} from "#/presentation/visitor/ground/presenters/shaftScene.ts";
+import { shaftStop } from "#/presentation/visitor/ground/presenters/tripStops.ts";
+import Shapes from "#/presentation/visitor/ground/ui/Shapes.astro";
+import type { GroundRoomViewModel } from "#/presentation/visitor/ground/viewmodels/GroundRoomViewModel.ts";
+
+/**
+ * One crossing, a room: its dark shaft through every layer, what goes down
+ * it, its head on the street, its name above. Open, it is a link; coming
+ * later, it is not. On the phone (`tall`) a closed crossing has no word
+ * under its name.
+ */
+interface Props {
+    cut: CutGeometry;
+    crossing: GroundRoomViewModel;
+    index: number;
+    open: string;
+    later: string;
+    tall: boolean;
+    /** Makes the clip window's id unique to this picture. */
+    picture: string;
+}
+
+const { cut, crossing, index, open, later, tall, picture } = Astro.props;
+const x = cut.shafts[index] ?? 0;
+const { street, bottom, crossing: sizes } = cut;
+const clip = `${picture}-${crossing.id}`;
+const inside = shaftInside(index, cut, { x, clip });
+const isOpen = crossing.state === "open";
+const Room = isOpen ? "a" : "g";
+const link =
+    crossing.state === "open"
+        ? { href: crossing.href, tabindex: -1, "aria-hidden": true }
+        : {};
+// On desktop: where the visitor walks to on the street.
+const trip = tall ? {} : { "data-stop-x": shaftStop(index).x };
+const [headHalf, headHeight] = sizes.hitHead;
+const state = isOpen ? open : later;
+const head = `translate(${x} ${street}) scale(${sizes.headScale})`;
+---
+
+<Room
+    class:list={["ground-room", !isOpen && "is-later"]}
+    data-room={crossing.id}
+    data-crossing={index}
+    {...trip}
+    {...link}
+>
+    {inside.window !== null && (
+        <clipPath id={clip}>
+            <rect {...inside.window} />
+        </clipPath>
+    )}
+    <Shapes shapes={shaftColumn(cut, x)} />
+    <g class="inner">
+        <Shapes shapes={inside.shapes} />
+    </g>
+    <g class="head" transform={head}>
+        <Shapes shapes={shaftHeads[index] ?? []} />
+    </g>
+    <text
+        class:list={["nm", "name", tall && "phone"]}
+        x={x}
+        y={street - sizes.nameAbove}
+        text-anchor="middle"
+    >
+        {crossing.name}
+    </text>
+    {(isOpen || !tall) && (
+        <text
+            class:list={["sc", "st", tall && "small"]}
+            x={x}
+            y={street - sizes.stateAbove}
+            text-anchor="middle"
+        >
+            {state}
+        </text>
+    )}
+    <rect
+        class="hit"
+        x={x - headHalf}
+        y={street - headHeight}
+        width={2 * headHalf}
+        height={headHeight}
+    ></rect>
+    <rect
+        class="hit"
+        x={x - sizes.hitShaft}
+        y={street}
+        width={2 * sizes.hitShaft}
+        height={bottom - street}
+    ></rect>
+</Room>

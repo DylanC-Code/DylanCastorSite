@@ -1,0 +1,40 @@
+---
+import { crossingDrawing } from "#/presentation/visitor/ground/presenters/sectionDrawings.ts";
+import Shapes from "#/presentation/visitor/ground/ui/Shapes.astro";
+import type { GroundRoomViewModel } from "#/presentation/visitor/ground/viewmodels/GroundRoomViewModel.ts";
+
+/**
+ * A crossing's tall card under the picture: the drawing of its head, its
+ * name, its few words and, at the bottom, its state. Open, it is a link
+ * named after its room; closed, it is not a link.
+ */
+interface Props {
+    crossing: GroundRoomViewModel;
+    index: number;
+    open: string;
+    later: string;
+}
+
+const { crossing, index, open, later } = Astro.props;
+const isOpen = crossing.state === "open";
+const Card = isOpen ? "a" : "div";
+const link = crossing.state === "open" ? { href: crossing.href } : {};
+---
+
+<Card
+    class:list={["ground-card", "is-tall", !isOpen && "is-later"]}
+    data-card={crossing.id}
+    {...link}
+>
+    <svg
+        class="ground-art card-drawing"
+        viewBox="-46 -98 92 99"
+        aria-hidden="true"
+        focusable="false"
+    >
+        <Shapes shapes={crossingDrawing(index)} />
+    </svg>
+    <span class="card-name">{crossing.name}</span>
+    <span class="card-line">{crossing.line}</span>
+    <span class="card-state">{isOpen ? open : later}</span>
+</Card>

@@ -1,0 +1,35 @@
+---
+import { floorsContent, switcherFor } from "#/content/floors.ts";
+import {
+    type GroundFixturePath,
+    groundFixturePaths,
+} from "#/content/groundPages.ts";
+import { home } from "#/content/home.ts";
+import HtmlDocument from "#/presentation/shared/document/ui/HtmlDocument.astro";
+import GroundHall from "#/presentation/visitor/ground/ui/GroundHall.astro";
+import SiteFrame from "#/presentation/visitor/shared/site_frame/ui/SiteFrame.astro";
+
+/**
+ * Floor IV's temporary fixture: its hall with some rooms open, built by dev
+ * and the fixture build only (groundPages.ts), never by the site's build.
+ */
+export function getStaticPaths(): GroundFixturePath[] {
+    return groundFixturePaths();
+}
+
+type Props = GroundFixturePath["props"];
+
+const { hall } = Astro.props;
+const area =
+    floorsContent.floors.find((floor) => floor.id === "ground")?.area ?? "";
+---
+
+<HtmlDocument title={`${area} · ${home.header.brand}`} description={area}>
+    <SiteFrame
+        header={home.header}
+        footer={home.footer}
+        switcher={switcherFor("ground")}
+    >
+        <GroundHall {...hall} />
+    </SiteFrame>
+</HtmlDocument>

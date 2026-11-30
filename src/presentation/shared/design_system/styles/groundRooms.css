@@ -1,0 +1,111 @@
+/*
+ * Floor IV's rooms (handoff, "A closed room" and "The visitor"). Closed: lamps
+ * out, the room's whole drawing kept and still, faint. Under the mouse or
+ * picked, a room lights: a copper wash on its masonry, its name in the
+ * accent. Hover never reveals text. While the visitor travels, the other
+ * rooms' lamps dim. A picture out of view stands still.
+ */
+.ground-art .ground-room {
+    outline: none;
+}
+
+.ground-art .ground-room.is-later {
+    cursor: default;
+}
+
+.ground-art .wash {
+    fill: rgb(227 154 106 / 0.14);
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.ground-art .halo {
+    opacity: 0.8;
+    transition: opacity 0.4s;
+}
+
+.ground-art .ground-room:is(:hover, .is-lit, .is-picked) .wash,
+.ground-art .ground-room:is(:hover, .is-lit, .is-picked) .halo {
+    opacity: 1;
+}
+
+.ground-art .ground-room:is(:hover, .is-lit, .is-picked) .name {
+    fill: var(--color-accent);
+}
+
+.ground-art.is-dim .ground-room:not(.is-picked) .halo {
+    opacity: 0.38;
+}
+
+.ground-art .ground-room.is-later * {
+    animation: none;
+}
+
+.ground-art .ground-room.is-later .scene {
+    opacity: 0.3;
+}
+
+.ground-art .ground-room.is-later .inner {
+    opacity: 0.28;
+}
+
+.ground-art .ground-room.is-later .head {
+    opacity: 0.4;
+}
+
+.ground-art .ground-room.is-later .halo {
+    display: none;
+}
+
+.ground-art .ground-room.is-later .lamp {
+    fill: var(--color-ground);
+    stroke: rgb(227 154 106 / 0.35);
+    stroke-width: 0.9;
+}
+
+.ground-art .ground-room.is-later .name {
+    opacity: 0.62;
+}
+
+.ground-art .ground-room.is-later .st {
+    fill: var(--color-ink-faint);
+}
+
+.ground-art .ground-room.is-later :is(.cust, .leave, .come) {
+    opacity: 0;
+}
+
+.ground-art .ground-room.is-later .sv {
+    opacity: 0.35;
+}
+
+.ground-art.is-asleep *,
+.ground-art.is-asleep .wk * {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ground-art :is(.wash, .halo, .needle) {
+        transition: none;
+    }
+}
+
+/* The visitor turns round on the spot to face the way he walks. */
+.ground-art .visitor-turn {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.ground-art .visitor-turn.is-facing-left {
+    transform: scaleX(-1);
+}
+
+/* While the visitor travels the passer-by is not shown, so he is never taken
+   for him (Dylan, 30 Nov). */
+.ground-art .stroll {
+    transition: opacity 0.3s;
+}
+
+.ground-art.is-dim .stroll {
+    opacity: 0;
+}
