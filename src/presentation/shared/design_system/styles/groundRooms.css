@@ -99,3 +99,13 @@
 .ground-art .visitor-turn.is-facing-left {
     transform: scaleX(-1);
 }
+
+/* While the visitor travels the passer-by is not shown, so he is never taken
+   for him (Dylan, 30 Nov). */
+.ground-art .stroll {
+    transition: opacity 0.3s;
+}
+
+.ground-art.is-dim .stroll {
+    opacity: 0;
+}

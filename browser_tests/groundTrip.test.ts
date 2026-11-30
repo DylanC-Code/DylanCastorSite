@@ -41,10 +41,15 @@ describe("the visitor's trip to a crossing", () => {
             site,
             '[data-ground-cut] a[data-room="deliver"] .hit >> nth=1',
         );
-        await site.page.waitForTimeout(800);
+        await site.page.waitForTimeout(500);
         expect(await visitorAt(site)).toMatch(
             /^matrix\(1, 0, 0, 1, [1-9][\d.]*, 0\)/u,
         );
+        expect(
+            await site.page.evaluate<string>(
+                'getComputedStyle(document.querySelector("[data-ground-cut] .stroll")).opacity',
+            ),
+        ).toBe("0");
         await site.page.waitForURL(`${siteUrl}/fixture/rooms/deliver`);
         expect(site.page.url()).toBe(`${siteUrl}/fixture/rooms/deliver`);
         await site.browser.close();
