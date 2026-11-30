@@ -28,14 +28,19 @@ describe("one leg of the visitor's trip", () => {
         });
     });
 
-    it("walks along the street to a shaft, in whole strides", () => {
+    it("walks to a shaft as on floor I: 300 a second, whole strides", () => {
         const [walk] = tripLegs(atTheLift, deliver);
         expect(walk).toStrictEqual({
             to: deliver,
-            ms: 4 * 460,
-            strides: 4,
+            ms: 2 * 460,
+            strides: 2,
             facingLeft: false,
         });
+    });
+
+    it("takes about 2.7s to walk to Recover", () => {
+        const [walk] = tripLegs(atTheLift, recover);
+        expect(walk).toMatchObject({ ms: 6 * 460, strides: 6 });
     });
 
     it("never takes less than 0.35s", () => {

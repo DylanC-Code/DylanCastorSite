@@ -1,10 +1,13 @@
+import { walk } from "#/presentation/visitor/floor/state/visitorWalk.ts";
+
 /**
  * The visitor's trip on floor IV's desktop picture (handoff, "The visitor"):
  * the lift takes him down to a layer; he walks along the street to a shaft.
  * Down a layer and a crossing picked, he rides up first, then walks; on the
  * street away from the lift and a layer picked, he walks back first, then rides
- * down. Spots are offsets from where he stands at the lift door, in the
- * picture's units. Pure: behaviour/groundVisitor.ts plays it.
+ * down. On the street he walks as on floor I (Dylan, 30 Nov). Spots are offsets
+ * from where he stands at the lift door, in the picture's units. Pure:
+ * behaviour/groundVisitor.ts plays it.
  */
 export interface Spot {
     readonly x: number;
@@ -22,22 +25,23 @@ export interface Leg {
 }
 
 const liftPerSecond = 300;
-const walkPerSecond = 150;
 const shortestMs = 350;
-const strideMs = 460;
+
+/** Along the street: floor I's walk, 300 a second in whole strides. */
+function walkTo(from: Spot, to: Spot): Leg {
+    const { strides, duration, facingLeft } = walk(from.x, to.x);
+    return { to, ms: duration, strides, facingLeft };
+}
+
+/** Up or down the lift shaft, never under 0.35s. */
+function rideTo(from: Spot, to: Spot): Leg {
+    const seconds = Math.abs(to.y - from.y) / liftPerSecond;
+    const ms = Math.max(shortestMs, Math.round(seconds * 1000));
+    return { to, ms, strides: 0, facingLeft: false };
+}
 
 function legTo(from: Spot, to: Spot): Leg {
-    const dx = Math.abs(to.x - from.x);
-    const dy = Math.abs(to.y - from.y);
-    const seconds = dx / walkPerSecond + dy / liftPerSecond;
-    const ms = Math.max(shortestMs, Math.round(seconds * 1000));
-    const strides = dx === 0 ? 0 : Math.max(1, Math.round(ms / strideMs));
-    return {
-        to,
-        ms: strides === 0 ? ms : strides * strideMs,
-        strides,
-        facingLeft: to.x < from.x,
-    };
+    return to.x === from.x ? rideTo(from, to) : walkTo(from, to);
 }
 
 function same(a: Spot, b: Spot): boolean {

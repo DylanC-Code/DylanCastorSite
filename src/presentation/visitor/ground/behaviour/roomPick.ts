@@ -45,16 +45,6 @@ function pickOf(link: Element): Pick | null {
     return { id, href, fromCard: dataOf(link, "card") !== undefined };
 }
 
-/**
- * He stands at the room a beat, feet together, before its page opens (Dylan, 30
- * Nov).
- */
-function standAWhile(): Promise<void> {
-    return new Promise((done) => {
-        setTimeout(done, 300);
-    });
-}
-
 /** Lights the picked room and its section, dims the other rooms' lamps. */
 function light(root: HTMLElement, picture: SVGSVGElement, id: string): void {
     for (const room of picture.querySelectorAll("[data-room]")) {
@@ -80,7 +70,6 @@ async function go(
     }
     light(root, parts.picture, pick.id);
     if (await travelTo(parts, room)) {
-        await standAWhile();
         location.assign(pick.href);
     }
 }

@@ -12,9 +12,8 @@ import {
 } from "#/presentation/visitor/ground/state/visitorTrip.ts";
 
 /**
- * The lift eases in and out (handoff); a walk keeps a steady pace, with a short
- * ease at each end, so his feet keep up with the street (Dylan, 30 Nov: floor
- * I's walk).
+ * The lift eases in and out (handoff); on the street he walks as on floor I
+ * (Dylan, 30 Nov): floor I's travel easing, in whole strides.
  */
 const ride = "cubic-bezier(.45, 0, .2, 1)";
 const walk = "cubic-bezier(.3, .05, .7, .95)";
