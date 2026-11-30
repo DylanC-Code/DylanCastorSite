@@ -11,7 +11,13 @@ import {
     tripLegs,
 } from "#/presentation/visitor/ground/state/visitorTrip.ts";
 
-const travel = "cubic-bezier(.45, 0, .2, 1)";
+/**
+ * The lift eases in and out (handoff); a walk keeps a steady pace, with a short
+ * ease at each end, so his feet keep up with the street (Dylan, 30 Nov: floor
+ * I's walk).
+ */
+const ride = "cubic-bezier(.45, 0, .2, 1)";
+const walk = "cubic-bezier(.3, .05, .7, .95)";
 
 /** The cage rides with him, never along the street. */
 function cageAt({ y }: Spot): string {
@@ -34,7 +40,8 @@ function standStill({ visitor, turn }: TripParts): void {
 async function play(parts: TripParts, from: Spot, leg: Leg): Promise<boolean> {
     const { visitor, cage } = parts;
     setOff(parts, leg);
-    const timing = { duration: leg.ms, easing: travel };
+    const easing = leg.strides > 0 ? walk : ride;
+    const timing = { duration: leg.ms, easing };
     const steps = [
         { transform: translate(from) },
         { transform: translate(leg.to) },
